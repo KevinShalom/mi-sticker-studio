@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Mi Sticker Studio</title><link rel="stylesheet" href="editor.css"></head>
+<body>
+<header>
+  <div class="logo"><span>🔊</span><b>Mi Sticker Studio</b></div>
+  <nav class="segmento">
+    <button data-vista="crear" class="activo">＋ Crear</button>
+    <button data-vista="descargar">⬇ Descargar</button>
+    <button data-vista="mios">▦ Mis stickers <span class="burbuja" id="cuenta">0</span></button>
+    <button data-vista="ajustes">⚙ Ajustes</button>
+  </nav>
+  <div class="fila">
+    <button id="waBtn" class="wa" title="Estado de WhatsApp Web"><i></i><span>WhatsApp</span></button>
+    <button id="tema" class="icono" title="Tema claro u oscuro">☀</button>
+  </div>
+</header>
+
+<main id="vista-crear">
+  <aside id="barra">
+    <button data-sec="texto"><b>T</b><small>Texto</small></button>
+    <button data-sec="forma"><b>★</b><small>Forma</small></button>
+    <button data-sec="ajuste"><b>✨</b><small>Efectos</small></button>
+    <button data-sec="emojis"><b>☺</b><small>Emojis</small></button>
+    <button data-sec="marca"><b>©</b><small>Marca</small></button>
+    <button data-sec="fondo"><b>🪄</b><small>Fondo</small></button>
+  </aside>
+
+  <section id="centro">
+    <div id="sinArchivo">
+      <label id="zona" class="caja">
+        <span class="icono-grande">🎞</span>
+        <span><b>Elegir video, GIF o imagen</b><small>Clic, soltar aquí o pegar con Ctrl+V</small></span>
+        <input id="archivo" type="file" accept="video/*,image/*" hidden>
+      </label>
+      <button id="pegar" class="chip">📋 Pegar imagen copiada</button>
+    </div>
+    <div id="conArchivo" class="caja fila" hidden>
+      <span class="icono-grande">🎞</span>
+      <span class="archivo"><b id="nombre"></b><small id="datos"></small></span>
+      <button id="cambiar">Cambiar</button>
+      <button id="quitar" class="peligro">✕ Quitar</button>
+      <button id="recortar">✂ Recortar</button>
+      <button id="girar" title="Girar 90°">⟳ Girar</button>
+      <button id="espejo" title="Voltear horizontal">⇋ Espejo</button>
+      <button id="centrar">⌖ Centrar</button>
+      <span class="fila">Zoom <input id="zoom" type="range" min="0.3" max="4" step="0.05" value="1"><output id="zoomVal">1.00×</output></span>
+      <button id="deshacer" class="icono" title="Deshacer (Ctrl+Z)">↶</button>
+      <button id="rehacer" class="icono" title="Rehacer (Ctrl+Y)">↷</button>
+      <button id="reiniciar" class="icono" title="Quitar todas las ediciones">🗑</button>
+    </div>
+
+    <canvas id="lienzo" width="512" height="512"></canvas>
+    <div id="barraRecorte" class="caja" hidden>
+      <div class="fila entre"><b>✂ Recortar imagen</b><small>Arrastra las esquinas o los bordes. Arrastra adentro para mover.</small></div>
+      <div class="fila entre">
+        <span class="segmento" id="proporciones"></span>
+        <label class="interruptor"><input id="llenar" type="checkbox"> Llenar el sticker</label>
+      </div>
+      <div class="fila entre">
+        <span class="fila"><button id="recAuto">Quitar franjas negras</button><button id="recReset">Restablecer</button></span>
+        <span class="fila"><button id="recCancelar">Cancelar</button><button id="recAplicar" class="principal">✓ Aplicar</button></span>
+      </div>
+    </div>
+
+    <div class="caja" id="linea">
+      <div class="fila entre">
+        <button id="previa" class="principal">▶ Reproducir vista previa</button>
+        <span class="fila">
+          <label class="en-linea">Velocidad <select id="velocidad"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
+          <label class="en-linea interruptor"><input id="reversa" type="checkbox"> Reversa</label>
+        </span>
+      </div>
+      <div class="fila entre">
+        <span><b>Línea de tiempo</b> <small>arrastra los bordes para elegir el tramo</small></span>
+        <span class="fila"><small>Duración máx.</small><span class="segmento" id="maximos"></span></span>
+      </div>
+      <canvas id="onda" width="1400" height="120"></canvas>
+      <div id="marcas"></div>
+      <div class="fila dos">
+        <div class="caja-num">Inicio <button data-paso="inicio,-0.1">−</button><input id="inicio" type="number" min="0" step="0.1" value="0"><button data-paso="inicio,0.1">+</button></div>
+        <div class="caja-num">Fin <button data-paso="fin,-0.1">−</button><input id="fin" type="number" min="0" step="0.1" value="5"><button data-paso="fin,0.1">+</button></div>
+      </div>
+      <div class="fila entre">
+        <span class="fila"><button id="verVideo" class="contorno">▶ Reproducir video</button><button id="verFinal">▶ Final</button></span>
+        <small id="dura"></small>
+      </div>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <div class="pestañas"><button data-tab="sonido" class="activo">♫ Sonido</button><button data-tab="editar">✎ Editar</button></div>
+
+    <div id="tab-sonido" class="desliza">
+      <div class="segmento ancho" id="origenes"><button data-origen="video" class="activo">Sonido del video</button><button data-origen="otro">Otro audio</button><button data-origen="nada">Sin sonido</button></div>
+      <small id="ayudaOrigen"></small>
+      <label id="cajaAudio" class="tarjeta" hidden>
+        <span class="icono-grande">♫</span>
+        <span><b id="nombreAudio">Elegir audio</b><small>MP3, M4A, WAV, OGG… o un video del que tomar el sonido</small></span>
+        <input id="audio" type="file" accept="audio/*,video/*" hidden>
+      </label>
+      <label id="cajaDesde" class="en-linea" hidden>El audio empieza en (s) <input id="audioDesde" type="number" min="0" step="0.1" value="0"></label>
+      <button id="oir" class="contorno">▶ Reproducir audio</button>
+      <hr>
+      <h3>Volumen y desvanecido</h3>
+      <label class="deslizador">Volumen <input id="volumen" type="range" min="0" max="2" step="0.05" value="1"><output></output></label>
+      <label class="deslizador">Entrada suave <input id="entrada" type="range" min="0" max="3" step="0.1" value="0"><output></output></label>
+      <label class="deslizador">Salida suave <input id="salida" type="range" min="0" max="3" step="0.1" value="0"><output></output></label>
+      <label class="interruptor"><input id="normalizar" type="checkbox"> Nivelar volumen (sube audios bajitos)</label>
+      <h3>Efecto de voz</h3>
+      <div id="efectos" class="rejilla"></div>
+      <small>Pulsa «Reproducir audio» para escuchar cómo queda.</small>
+    </div>
+
+    <div id="tab-editar" class="desliza" hidden>
+      <div class="herramientas">
+        <button data-herr="texto">T Texto <i>+</i></button>
+        <button data-herr="forma">★ Forma <i>+</i></button>
+        <button data-herr="ajuste">✨ Efectos <i>+</i></button>
+        <button data-herr="emojis">☺ Emojis <i>+</i></button>
+        <button data-herr="marca">© Marca <i>+</i></button>
+        <button data-herr="fondo">🪄 Fondo <i>+</i></button>
+      </div>
+
+      <div data-panel="texto" class="sub" hidden>
+        <h3>Texto</h3>
+        <label>Escribe<input id="txt" type="text" placeholder="Tu texto (Win + . para emojis)"></label>
+        <div class="dos">
+          <label>Letra<select id="letra"><option value="Impact">Impact</option><option value="Arial Black">Arial Black</option><option value="Comic Sans MS">Comic Sans</option><option value="Georgia">Georgia</option><option value="Courier New">Máquina</option><option value="Segoe UI">Normal</option></select></label>
+          <label>Animación<select id="anim"><option value="">Ninguna</option><option value="pulso">Pulso</option><option value="temblar">Temblar</option><option value="rebote">Rebote</option><option value="aparecer">Aparecer</option><option value="girar">Girar</option><option value="arcoiris">Arcoíris</option></select></label>
+        </div>
+        <label class="deslizador">Tamaño <input id="tam" type="range" min="20" max="220" value="70"><output></output></label>
+        <label class="deslizador">Contorno <input id="grosor" type="range" min="0" max="24" value="8"><output></output></label>
+        <div class="dos"><label>Relleno<input id="color" type="color" value="#ffffff"></label><label>Contorno<input id="colorBorde" type="color" value="#000000"></label></div>
+        <div class="dos"><button id="agregar" class="principal">＋ Agregar texto</button><button id="duplicar">⧉ Duplicar</button></div>
+        <button id="borrar" class="peligro ancho">Borrar seleccionado</button>
+        <small>Arrastra textos y emojis sobre la vista previa. Con la rueda del mouse cambias el zoom.</small>
+      </div>
+
+      <div data-panel="forma" class="sub" hidden>
+        <h3>Forma</h3>
+        <div id="formas" class="rejilla"></div>
+        <label class="deslizador">Borde de sticker <input id="bordeSticker" type="range" min="0" max="24" value="0"><output></output></label>
+        <label>Color del borde<input id="colorSticker" type="color" value="#ffffff"></label>
+        <h3>Recortar bordes (ajuste fino)</h3>
+        <button id="abrirRecorte" class="contorno ancho">✂ Recortar con el mouse</button>
+        <label class="deslizador">Arriba <input id="cArriba" type="range" min="0" max="90" step="0.1" value="0"><output></output></label>
+        <label class="deslizador">Abajo <input id="cAbajo" type="range" min="0" max="90" step="0.1" value="0"><output></output></label>
+        <label class="deslizador">Izquierda <input id="cIzq" type="range" min="0" max="90" step="0.1" value="0"><output></output></label>
+        <label class="deslizador">Derecha <input id="cDer" type="range" min="0" max="90" step="0.1" value="0"><output></output></label>
+        <button id="autoRecorte">Quitar franjas negras automáticamente</button>
+      </div>
+
+      <div data-panel="ajuste" class="sub" hidden>
+        <h3>Filtro</h3>
+        <div id="filtros" class="rejilla"></div>
+        <h3>Ajustes</h3>
+        <label class="deslizador">Brillo <input id="brillo" type="range" min="0" max="200" value="100"><output></output></label>
+        <label class="deslizador">Contraste <input id="contraste" type="range" min="0" max="200" value="100"><output></output></label>
+        <label class="deslizador">Saturación <input id="saturacion" type="range" min="0" max="300" value="100"><output></output></label>
+        <label class="deslizador">Tono <input id="tono" type="range" min="0" max="360" value="0"><output></output></label>
+      </div>
+
+      <div data-panel="emojis" class="sub" hidden>
+        <h3>Emojis</h3>
+        <div id="listaEmojis" class="rejilla"></div>
+        <small>Se agregan al centro. Usa Tamaño y Animación de la sección Texto para cambiarlos.</small>
+      </div>
+
+      <div data-panel="fondo" class="sub" hidden>
+        <h3>Quitar fondo (IA en tu PC)</h3>
+        <label class="interruptor"><input id="quitarFondo" type="checkbox"> Quitar el fondo</label>
+        <small id="estadoFondo">Deja solo a la persona o personaje principal. La primera vez tarda unos segundos en cargar.</small>
+        <label class="deslizador">Precisión <input id="umbralFondo" type="range" min="0.05" max="0.95" step="0.01" value="0.5"><output></output></label>
+        <label class="deslizador">Suavizar borde <input id="suaveFondo" type="range" min="0" max="0.4" step="0.01" value="0.12"><output></output></label>
+        <label class="deslizador">Contorno <input id="bordeFondo" type="range" min="0" max="20" step="1" value="0"><output></output></label>
+        <label>Color del contorno<input id="colorFondo" type="color" value="#ffffff"></label>
+        <small>Más precisión = recorta más fondo pero puede comerse bordes. Al reproducir la vista previa se ve sin quitar el fondo; pausado y en el sticker final sí se quita. Hace el sticker más lento.</small>
+      </div>
+
+      <div data-panel="marca" class="sub" hidden>
+        <h3>Marca de agua</h3>
+        <label>Texto<input id="marca" type="text" placeholder="Tu firma"></label>
+        <label>Posición<select id="posMarca"><option value="ab-der">Abajo a la derecha</option><option value="ab-izq">Abajo a la izquierda</option><option value="ar-der">Arriba a la derecha</option><option value="ar-izq">Arriba a la izquierda</option></select></label>
+        <label class="deslizador">Tamaño <input id="tamMarca" type="range" min="12" max="60" value="24"><output></output></label>
+        <label class="deslizador">Opacidad <input id="opacidad" type="range" min="0.1" max="1" step="0.05" value="0.6"><output></output></label>
+      </div>
+    </div>
+
+    <div id="crearCaja">
+      <div class="fila entre"><b>Crear y enviar</b><small id="limite"></small></div>
+      <small id="calidad"></small>
+      <label class="en-linea">Enviar a <select id="destino"><option value="abierto">Chat abierto en WhatsApp</option><option value="propio">Mi propio chat</option><optgroup id="recientesChats" label="Recientes"></optgroup><option value="buscar">🔍 Buscar otro chat…</option></select></label>
+      <div id="buscarChat" class="sub" hidden>
+        <input id="filtroChat" type="search" placeholder="Buscar contacto o grupo…" autocomplete="off">
+        <div id="listaChats"></div>
+      </div>
+      <label class="interruptor"><input id="autoEnviar" type="checkbox" checked> Enviar en automático al terminar</label>
+      <button id="crear" class="principal grande">Crear sticker</button>
+      <progress id="progreso" max="1" value="0"></progress>
+      <p id="estado">Primero elige un archivo.</p>
+      <div id="resultado"></div>
+    </div>
+  </aside>
+</main>
+
+<main id="vista-descargar" hidden>
+  <div class="descargas">
+    <div class="caja">
+      <h2>Descargar de YouTube, TikTok o Instagram</h2>
+      <div class="plataformas"><span data-plat="youtube">▶ YouTube</span><span data-plat="tiktok">♪ TikTok</span><span data-plat="instagram">◎ Instagram</span></div>
+      <div class="fila enlace">
+        <input id="url" type="url" placeholder="Pega aquí el enlace del video" autocomplete="off">
+        <button id="pegarUrl">📋 Pegar</button>
+      </div>
+      <div class="dos">
+        <label>Formato<span class="segmento ancho" id="formatos"><button data-modo="mp4" class="activo">🎬 Video MP4</button><button data-modo="mp3">🎵 Audio MP3</button><button data-modo="ambos">Ambos</button></span></label>
+        <label>Calidad del video<select id="calidadDl"><option value="">Máxima</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></label>
+      </div>
+      <details>
+        <summary>Opciones para Instagram privado o historias</summary>
+        <label>Usar la sesión de<select id="cookies"><option value="">Nadie (solo públicos)</option><option value="firefox">Firefox</option><option value="edge">Edge</option><option value="chrome">Chrome</option></select></label>
+        <small>Tienes que tener tu cuenta abierta en ese navegador. Con Chrome a veces falla mientras está abierto; Firefox es el más confiable.</small>
+      </details>
+      <div class="dos">
+        <button id="descargarBtn" class="principal grande">⬇ Descargar</button>
+        <button id="descargarSticker" class="grande contorno">✨ Descargar y hacer sticker</button>
+      </div>
+      <progress id="progresoDl" max="100" value="0"></progress>
+      <p id="estadoDl"></p>
+      <small>TikTok: se baja la versión sin marca de agua cuando TikTok la ofrece. Se guarda en Descargas\YouTube, Descargas\TikTok o Descargas\Instagram.</small>
+    </div>
+    <div class="caja" id="instalarDl" hidden>
+      <h2>Falta conectar el descargador</h2>
+      <p>La extensión usa tu Python con yt-dlp para descargar. Se conecta una sola vez:</p>
+      <ol>
+        <li>Abre la carpeta de la extensión y entra a <b>descargador</b>.</li>
+        <li>Dale doble clic a <b>instalar.bat</b>. Instala yt-dlp y ffmpeg si faltan y registra el descargador.</li>
+        <li>Regresa aquí y dale <b>Revisar otra vez</b>.</li>
+      </ol>
+      <small id="detalleDl"></small>
+      <button id="revisarDl">Revisar otra vez</button>
+    </div>
+    <div class="caja">
+      <div class="fila entre"><h2>Descargas recientes</h2><button id="limpiarHist">Limpiar lista</button></div>
+      <div id="historial"></div>
+      <div class="fila entre"><small id="infoDl"></small><button id="actualizarDl" title="Úsalo si alguna plataforma deja de descargar">⟳ Actualizar yt-dlp</button></div>
+    </div>
+  </div>
+</main>
+
+<main id="vista-mios" hidden>
+  <div class="fila entre"><h2>Mis stickers</h2><small>Se guardan solo en este navegador.</small></div>
+  <div id="lista"></div>
+</main>
+
+<main id="vista-ajustes" hidden>
+  <div class="caja ajustes">
+    <h2>Ajustes</h2>
+    <label>Cuadros por segundo<select id="fps"><option value="orig" selected>Original del video (sin límite)</option><option>60</option><option>30</option><option>24</option><option>20</option><option>15</option><option>12</option><option>10</option></select></label>
+    <label class="interruptor"><input id="mantenerFps" type="checkbox" checked> Mantener los fps aunque baje la calidad de imagen</label>
+    <small>Más fps se ve más fluido pero pesa más. Para no pasar del peso máximo, primero baja la calidad de imagen y solo al final los fps.</small>
+    <label>Peso máximo (KB)<input id="pesoMax" type="number" min="100" max="2000" value="1024"></label>
+    <h3>Paquete (lo que WhatsApp muestra bajo el sticker)</h3>
+    <label>Nombre del paquete<input id="paquete" type="text" placeholder="Mis stickers"></label>
+    <label>Autor<input id="autor" type="text" placeholder="Tu nombre"></label>
+    <h3>Atajos de teclado</h3>
+    <ul class="atajos"><li><kbd>Espacio</kbd> reproducir o detener la vista previa</li><li><kbd>Supr</kbd> borrar el texto o emoji seleccionado</li><li><kbd>Ctrl</kbd> + <kbd>Enter</kbd> crear sticker</li><li><kbd>Ctrl</kbd> + <kbd>V</kbd> pegar archivo</li><li><kbd>Ctrl</kbd> + <kbd>Z</kbd> deshacer · <kbd>Ctrl</kbd> + <kbd>Y</kbd> rehacer</li></ul>
+  </div>
+</main>
+
+<footer><span>Mi Sticker Studio · uso personal · todo se procesa en tu PC</span><span>Extensión no oficial, sin relación con WhatsApp ni Meta</span></footer>
+<div id="aviso"></div>
+<script src="mp4box.min.js"></script>
+<script src="decodificar.js"></script>
+<script src="ia/ort.webgpu.min.js"></script>
+<script src="fondo.js"></script>
+<script src="formatos.js"></script>
+<script src="editor.js"></script>
+<script src="descargas.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+# Archivos que crea el instalador con rutas de tu PC
+sticker/descargador/yt_host.bat
+sticker/descargador/com.mistickerstudio.descargador.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Paquetes y descargas
+*.zip
+*.webp
+*.ogg
+*.mp4
+*.mp3
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

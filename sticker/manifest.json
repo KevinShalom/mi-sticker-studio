@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Mi Sticker Studio",
+  "version": "3.1",
+  "description": "Crea stickers con sonido, descarga de YouTube, TikTok e Instagram y envía por WhatsApp Web.",
+  "action": {
+    "default_title": "Abrir Mi Sticker Studio"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "whatsapp/puente.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "whatsapp/wa.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "permissions": [
+    "nativeMessaging"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3ahUgtTX3XRNUjRlhdMsE/Z4FCBK1oOTmEtflcyRUF59a+CsVKIYbvzKCRJVCFNkRDltrfrrRM1rA1ckVmvLKmb8fTDakYsvaMQfY3kFF1EUtqM6EUvn0ffCjnFyvbBHL49+0/kqCrTU4ZRXlZAoFgEFmMk02SiPaRMgUbEPzuHNTiaGeOziZbcyHw3yrObFl2mhRy+b1/UI4yLhMSEtgVIQo4P9ligQyB6TJJYwUH93KFkh7pENvLLLnDU7pxI9hVJq/LjVHQjYvPFhSqzHR39ExVI8/Fj0cLAB+qUUYJBaw2tfiXXlm+IrGAoCEL4P+sBKcWmvKjZ7SpjIBe7L6wIDAQAB",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self';"
+  },
+  "cross_origin_embedder_policy": {
+    "value": "require-corp"
+  },
+  "cross_origin_opener_policy": {
+    "value": "same-origin"
+  }
+}
