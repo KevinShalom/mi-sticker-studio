@@ -6,6 +6,8 @@ Todo se procesa en tu computadora: los videos, el audio y la IA para quitar el f
 
 > Proyecto personal y no oficial. No tiene relación con WhatsApp, Meta, YouTube, TikTok ni Instagram.
 
+![Editor de Mi Sticker Studio](docs/img/02-editor.png)
+
 ## Funciones
 
 **Editor**
@@ -62,6 +64,87 @@ Solo se corre una vez. Si mueves la carpeta, córrelo de nuevo. Para desconectar
 
 ### 3. WhatsApp Web
 Abre `web.whatsapp.com` en el mismo navegador. Si ya estaba abierto antes de instalar la extensión, recarga la pestaña.
+
+## Cómo usarlo
+
+Abre el editor con el ícono de la extensión en la barra de Chrome (fíjalo con 🧩 → 📌).
+
+### 1. Elegir el video
+Haz clic en **Elegir video, GIF o imagen**, arrástralo a la ventana o pégalo con **Ctrl+V**. También puedes traerlo desde la pestaña **Descargar** (paso 8).
+
+![Pantalla inicial](docs/img/01-inicio.png)
+
+### 2. Recortar
+Dale **✂ Recortar** arriba del video. Arrastra las esquinas o los bordes del marco; al soltar, el recorte se centra y se acerca solo. Arrastrar por dentro mueve la imagen y la rueda del mouse hace zoom. **Quitar franjas negras** las detecta solo. Para stickers usa la proporción **1:1** y luego **✓ Aplicar** (Enter). **Cancelar** (Esc) deja todo como estaba.
+
+<img src="docs/img/03-recorte.png" alt="Recorte con el mouse" width="560">
+
+### 3. Texto, emojis, forma y efectos
+En la pestaña **Editar** (o la barra de la izquierda):
+- **Texto:** escribe, elige letra, tamaño, colores y animación, y dale **Agregar texto**. Arrástralo sobre la vista previa.
+- **Emojis:** clic para agregarlos; usan el mismo tamaño y animaciones que el texto.
+- **Forma:** círculo, corazón, estrella… y un borde tipo sticker.
+- **Efectos:** filtros, brillo, contraste, saturación y tono.
+- **Marca:** tu firma en una esquina.
+
+Si te equivocas: **Ctrl+Z** deshace y **Ctrl+Y** rehace (también los botones ↶ ↷).
+
+### 4. Quitar el fondo
+En **🪄 Fondo** activa **Quitar el fondo**. La primera vez tarda unos segundos en cargar la IA. Ajusta **Precisión** si se come bordes o deja fondo, y sube **Contorno** para el borde blanco de sticker. El panel dice si usa la tarjeta de video o el procesador; con procesador, el sticker tarda bastante más.
+
+![Quitar fondo](docs/img/04-quitar-fondo.png)
+
+### 5. Elegir el tramo
+En la línea de tiempo arrastra los bordes naranjas o usa **Inicio / Fin** con − y +. **Duración máx.** limita el largo. **Velocidad** y **Reversa** cambian video y audio juntos. **▶ Reproducir vista previa** muestra cómo quedará (Espacio).
+
+![Línea de tiempo](docs/img/05-linea-de-tiempo.png)
+
+### 6. Sonido
+En la pestaña **Sonido** elige **Sonido del video**, **Otro audio** (MP3, WAV, OGG o el audio de otro video) o **Sin sonido**. Ajusta volumen, entrada y salida suave, y prueba los efectos de voz con **▶ Reproducir audio**.
+
+<img src="docs/img/06-sonido.png" alt="Panel de sonido" width="360">
+
+### 7. Crear y enviar
+1. Abre `web.whatsapp.com` en el mismo navegador. Arriba a la derecha el indicador debe estar en verde.
+2. En **Enviar a** elige **Chat abierto**, **Mi propio chat** o **🔍 Buscar otro chat…** (los que elijas quedan en *Recientes*).
+3. Deja marcado **Enviar en automático al terminar** si quieres que se mande solo.
+4. Dale **Crear sticker** (Ctrl+Enter). También puedes descargar el `.webp` y el `.ogg`.
+
+<img src="docs/img/07-crear-y-enviar.png" alt="Crear y enviar" width="360">
+
+### 8. Descargar de YouTube, TikTok o Instagram
+En la pestaña **⬇ Descargar** pega el enlace, elige **Video MP4**, **Audio MP3** o **Ambos** y la calidad. **Descargar** lo guarda en `Descargas\YouTube`, `Descargas\TikTok` o `Descargas\Instagram`; **Descargar y hacer sticker** lo abre directo en el editor. Si una plataforma deja de descargar, usa **⟳ Actualizar yt-dlp**.
+
+![Pestaña Descargar](docs/img/08-descargar.png)
+
+### 9. Mis stickers
+Todo lo que creas se guarda en **Mis stickers** para reenviarlo o descargarlo. Se guarda dentro del navegador: si quitas la extensión o borras los datos de navegación, se pierde, así que descarga los que quieras conservar.
+
+![Mis stickers](docs/img/09-mis-stickers.png)
+
+### Atajos de teclado
+
+| Tecla | Acción |
+|---|---|
+| Espacio | Reproducir o detener la vista previa |
+| Ctrl + Enter | Crear sticker |
+| Ctrl + Z / Ctrl + Y | Deshacer / rehacer |
+| Supr | Borrar el texto o emoji seleccionado |
+| Ctrl + V | Pegar archivo |
+| Enter / Esc | Aplicar / cancelar el recorte |
+
+### Si algo falla
+
+| Mensaje o problema | Solución |
+|---|---|
+| `Specified native messaging host not found` | Corre `sticker\descargador\instalar.bat` y recarga la extensión. |
+| "No encontré Python" al instalar | Instala Python (`winget install Python.Python.3.12`) y abre PowerShell de nuevo. |
+| El indicador de WhatsApp dice "Recarga WhatsApp" | Recarga la pestaña de WhatsApp Web. |
+| No baja de TikTok o YouTube | **⟳ Actualizar yt-dlp** en la pestaña Descargar. |
+| Instagram privado o historias no bajan | En Descargar → opciones de Instagram, elige el navegador donde tienes tu sesión (Firefox es el más confiable). |
+| Crear el sticker tarda mucho | Acorta el tramo o baja los fps en ⚙ Ajustes. Con quitar fondo en procesador es normal que tarde. |
+| "Tu tarjeta de video no funcionó con la IA" | Recarga el editor (F5); usará el procesador. |
+| Moví la carpeta y ya no descarga | Corre `instalar.bat` otra vez. |
 
 ## Uso desde la terminal
 
