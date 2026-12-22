@@ -52,11 +52,7 @@ Todo se procesa en tu computadora: los videos, el audio y la IA para quitar el f
 4. El ID debe ser `nejkamcolnkjikkihfjomilbdklfedhh` (fijo gracias a la clave en `manifest.json`).
 
 ### 2. Conectar el descargador (opcional)
-Si no tienes Python, en **PowerShell**:
-```powershell
-winget install Python.Python.3.12
-```
-Luego entra a `sticker\descargador` y dale doble clic a **instalar.bat**. Instala o actualiza yt-dlp, ffmpeg si falta, y registra el descargador en Chrome y Edge. Recarga la extensión.
+Entra a `sticker\descargador` y dale doble clic a **instalar.bat**. Instala Python si no lo tienes, instala o actualiza yt-dlp, pone ffmpeg si falta y registra el descargador en Chrome y Edge. Recarga la extensión.
 
 Solo se corre una vez. Si mueves la carpeta, córrelo de nuevo. Para desconectarlo usa `desinstalar.bat`.
 

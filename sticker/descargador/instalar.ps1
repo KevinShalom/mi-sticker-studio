@@ -7,7 +7,16 @@ $idExtension = "nejkamcolnkjikkihfjomilbdklfedhh"
 
 Write-Host "== Mi Sticker Studio: instalando el descargador ==" -ForegroundColor Cyan
 $py = (Get-Command python -ErrorAction SilentlyContinue).Source
-if (-not $py -or $py -like "*WindowsApps*") { throw "No encontre Python. Instalalo con:  winget install Python.Python.3.12" }
+if (-not $py -or $py -like "*WindowsApps*") {
+  # Busca un Python ya instalado para el usuario aunque no este en el PATH
+  $py = Get-ChildItem "$env:LOCALAPPDATA\Programs\Python\Python3*\python.exe" -ErrorAction SilentlyContinue | Sort-Object { [int]($_.Directory.Name -replace '\D','') } -Descending | Select-Object -First 1 -ExpandProperty FullName
+}
+if (-not $py) {
+  Write-Host "No encontre Python. Instalandolo (puede tardar unos minutos)..." -ForegroundColor Yellow
+  winget install --id Python.Python.3.12 -e --scope user --accept-source-agreements --accept-package-agreements
+  $py = Join-Path $env:LOCALAPPDATA "Programs\Python\Python312\python.exe"
+  if (-not (Test-Path $py)) { throw "No pude instalar Python solo. Instalalo desde python.org y vuelve a abrir instalar.bat" }
+}
 Write-Host "Python: $py"
 
 Write-Host "Instalando o actualizando yt-dlp..."
