@@ -6,8 +6,6 @@ Todo se procesa en tu computadora: los videos, el audio y la IA para quitar el f
 
 > Proyecto personal y no oficial. No tiene relación con WhatsApp, Meta, YouTube, TikTok ni Instagram.
 
-![Editor de Mi Sticker Studio](docs/img/02-editor.png)
-
 ## Funciones
 
 **Editor**
@@ -72,12 +70,8 @@ Abre el editor con el ícono de la extensión en la barra de Chrome (fíjalo con
 ### 1. Elegir el video
 Haz clic en **Elegir video, GIF o imagen**, arrástralo a la ventana o pégalo con **Ctrl+V**. También puedes traerlo desde la pestaña **Descargar** (paso 8).
 
-![Pantalla inicial](docs/img/01-inicio.png)
-
 ### 2. Recortar
 Dale **✂ Recortar** arriba del video. Arrastra las esquinas o los bordes del marco; al soltar, el recorte se centra y se acerca solo. Arrastrar por dentro mueve la imagen y la rueda del mouse hace zoom. **Quitar franjas negras** las detecta solo. Para stickers usa la proporción **1:1** y luego **✓ Aplicar** (Enter). **Cancelar** (Esc) deja todo como estaba.
-
-<img src="docs/img/03-recorte.png" alt="Recorte con el mouse" width="560">
 
 ### 3. Texto, emojis, forma y efectos
 En la pestaña **Editar** (o la barra de la izquierda):
@@ -92,17 +86,11 @@ Si te equivocas: **Ctrl+Z** deshace y **Ctrl+Y** rehace (también los botones �
 ### 4. Quitar el fondo
 En **🪄 Fondo** activa **Quitar el fondo**. La primera vez tarda unos segundos en cargar la IA. Ajusta **Precisión** si se come bordes o deja fondo, y sube **Contorno** para el borde blanco de sticker. El panel dice si usa la tarjeta de video o el procesador; con procesador, el sticker tarda bastante más.
 
-![Quitar fondo](docs/img/04-quitar-fondo.png)
-
 ### 5. Elegir el tramo
 En la línea de tiempo arrastra los bordes naranjas o usa **Inicio / Fin** con − y +. **Duración máx.** limita el largo. **Velocidad** y **Reversa** cambian video y audio juntos. **▶ Reproducir vista previa** muestra cómo quedará (Espacio).
 
-![Línea de tiempo](docs/img/05-linea-de-tiempo.png)
-
 ### 6. Sonido
 En la pestaña **Sonido** elige **Sonido del video**, **Otro audio** (MP3, WAV, OGG o el audio de otro video) o **Sin sonido**. Ajusta volumen, entrada y salida suave, y prueba los efectos de voz con **▶ Reproducir audio**.
-
-<img src="docs/img/06-sonido.png" alt="Panel de sonido" width="360">
 
 ### 7. Crear y enviar
 1. Abre `web.whatsapp.com` en el mismo navegador. Arriba a la derecha el indicador debe estar en verde.
@@ -110,17 +98,11 @@ En la pestaña **Sonido** elige **Sonido del video**, **Otro audio** (MP3, WAV, 
 3. Deja marcado **Enviar en automático al terminar** si quieres que se mande solo.
 4. Dale **Crear sticker** (Ctrl+Enter). También puedes descargar el `.webp` y el `.ogg`.
 
-<img src="docs/img/07-crear-y-enviar.png" alt="Crear y enviar" width="360">
-
 ### 8. Descargar de YouTube, TikTok o Instagram
 En la pestaña **⬇ Descargar** pega el enlace, elige **Video MP4**, **Audio MP3** o **Ambos** y la calidad. **Descargar** lo guarda en `Descargas\YouTube`, `Descargas\TikTok` o `Descargas\Instagram`; **Descargar y hacer sticker** lo abre directo en el editor. Si una plataforma deja de descargar, usa **⟳ Actualizar yt-dlp**.
 
-![Pestaña Descargar](docs/img/08-descargar.png)
-
 ### 9. Mis stickers
 Todo lo que creas se guarda en **Mis stickers** para reenviarlo o descargarlo. Se guarda dentro del navegador: si quitas la extensión o borras los datos de navegación, se pierde, así que descarga los que quieras conservar.
-
-![Mis stickers](docs/img/09-mis-stickers.png)
 
 ### Atajos de teclado
 
